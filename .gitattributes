@@ -1,0 +1,5 @@
+# Los archivos de Windows se guardan tal cual (con saltos de línea CRLF)
+*.bat -text
+*.ps1 -text
+*.vbs -text
+*.ico binary

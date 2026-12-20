@@ -1,0 +1,16 @@
+﻿CÓMO ACTUALIZAR JARVIS
+======================
+
+1. Cierra la ventana de Jarvis.
+2. Borra la carpeta «jarvis» antigua.
+3. Descomprime el zip nuevo (clic derecho > Extraer todo) donde quieras.
+   Comprueba que al abrir la carpeta ves directamente «INSTALAR (Windows).bat».
+   Si ves otra carpeta «jarvis» dentro, entra en ella.
+4. Haz doble clic en «INSTALAR (Windows).bat» y espera a que ponga LISTO.
+   (Es rápido: lo que ya tienes no se vuelve a descargar.
+    Sirve para que el icono «Jarvis» apunte a la carpeta nueva.)
+5. Abre Jarvis con el icono «Jarvis» del Escritorio.
+
+Tus datos (agenda, apuntes, memoria) NO se pierden: no están en esta carpeta.
+
+¿No arranca? Haz doble clic en «DIAGNOSTICO (Windows).bat» y manda una captura a Claude.

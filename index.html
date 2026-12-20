@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#030303" />
+  <title>J.A.R.V.I.S.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23000' stroke='%23ff2a3d' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23ff2a3d'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/jarvis.css" />
+</head>
+<body data-vista="jarvis">
+  <!-- Secuencia de arranque -->
+  <div class="arranque" id="arranque" aria-hidden="true">
+    <div class="arranque-anillo"></div>
+    <strong>J.A.R.V.I.S.</strong>
+    <ul></ul>
+  </div>
+
+  <div class="fondo-hud" aria-hidden="true"></div>
+
+  <div class="app">
+    <!-- ================= RAÍL LATERAL ================= -->
+    <nav class="lateral" aria-label="Apartados">
+      <div class="logo" title="J.A.R.V.I.S.">
+        <span class="logo-anillo"><span></span></span>
+      </div>
+        <button class="menu-item activo" data-vista="jarvis" title="Jarvis">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg><span>Jarvis</span>
+        </button>
+        <button class="menu-item" data-vista="pizarra" title="Pizarra">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21l4-4 4 4M7 9h6M7 12h9"/></svg><span>Pizarra</span>
+        </button>
+        <button class="menu-item" data-vista="agenda" title="Agenda">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Agenda</span>
+        </button>
+        <button class="menu-item" data-vista="estudio" title="Estudio">
+          <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/></svg><span>Estudio</span>
+        </button>
+        <button class="menu-item" data-vista="memoria" title="Memoria">
+          <svg viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V4z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V4z"/></svg><span>Memoria</span>
+        </button>
+        <button class="menu-item" data-vista="ajustes" title="Ajustes">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Ajustes</span>
+        </button>
+    </nav>
+
+    <!-- ================= CONTENIDO ================= -->
+    <main class="principal">
+      <header class="barra-superior">
+        <div class="titulo-vista">
+          <small id="subtitulo-vista">Sistema</small>
+          <h1 id="titulo-vista">J.A.R.V.I.S.</h1>
+        </div>
+        <div class="telemetria">
+          <span class="tele" title="Cerebro de IA que está respondiendo"><i class="led" data-cerebro-estado></i><b>Cerebro</b><span data-cerebro>—</span></span>
+          <button class="tele tele-boton" data-ir="memoria" title="Recuerdos guardados"><b>Memoria</b><span data-memoria-total>0</span></button>
+          <button class="tele tele-boton aviso-boveda" id="aviso-boveda" hidden title="Reconectar la bóveda de Obsidian">⚠ Reconectar Obsidian</button>
+        </div>
+        <div class="reloj">
+          <strong id="reloj-hora">--:--</strong>
+          <small id="reloj-fecha"></small>
+        </div>
+      </header>
+
+      <!-- ---------- JARVIS (cerebro + conversación) ---------- -->
+      <section class="vista activa" id="vista-jarvis">
+        <div class="hud">
+          <aside class="hud-col hud-izq">
+            <article class="panel">
+              <header><h3>Hoy</h3><span class="contador" id="cuenta-hoy">0</span></header>
+              <ul class="lista-tareas" id="lista-hoy"></ul>
+              <button class="enlace panel-mas" data-ir="agenda" data-accion="nueva-tarea">+ Añadir tarea</button>
+            </article>
+            <article class="panel panel-cuenta">
+              <header><h3>Próximo examen</h3></header>
+              <div class="cuenta-atras" id="cuenta-atras"></div>
+            </article>
+            <article class="panel">
+              <header><h3>Próximos días</h3></header>
+              <ul class="lista-tareas" id="lista-proximas"></ul>
+            </article>
+            <article class="panel">
+              <header><h3>Telemetría</h3></header>
+              <div class="metricas">
+                <div><small>Recuerdos</small><strong data-memoria-total>0</strong></div>
+                <div><small>Apuntes</small><strong id="met-apuntes">0</strong></div>
+                <div><small>Pizarras</small><strong id="met-pizarras">0</strong></div>
+                <div><small>Cerebros</small><strong data-cerebros-total>0</strong></div>
+              </div>
+              <div class="met-semana">
+                <div><small>Semana completada</small><strong id="met-semana">0%</strong></div>
+                <div class="barra"><span id="met-semana-barra"></span></div>
+              </div>
+            </article>
+          </aside>
+
+          <div class="hud-centro">
+            <div class="escenario">
+              <span class="esquina e1"></span><span class="esquina e2"></span><span class="esquina e3"></span><span class="esquina e4"></span>
+              <div class="escenario-cabecera">
+                <span>NEURAL CORE · <span data-version>v5</span></span>
+                <span class="estado-chip"><i></i><b data-estado-texto>EN ESPERA</b></span>
+              </div>
+              <canvas data-nucleo class="cerebro" aria-hidden="true"></canvas>
+              <div class="saludo">
+                <h2 id="saludo-texto">Hola.</h2>
+                <p id="saludo-resumen"></p>
+              </div>
+              <div class="subtitulo" id="subtitulo" aria-live="polite"></div>
+            </div>
+
+            <div class="sugerencias">
+              <button data-sugerencia="¿Qué tengo que hacer esta semana?">¿Qué tengo esta semana?</button>
+              <button data-sugerencia="Organízame un plan de estudio para mis próximos exámenes y apúntalo en la agenda.">Planifica mi estudio</button>
+              <button data-sugerencia="¿Qué sabes de mí?">¿Qué sabes de mí?</button>
+            </div>
+
+            <form class="consola" id="chat-form">
+              <button type="button" class="boton-mic" data-hablar title="Hablar (Ctrl + Espacio)" aria-label="Hablar con Jarvis">
+                <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+              </button>
+              <textarea id="chat-texto" rows="1" placeholder="Pulsa el micrófono y habla, o escribe…"></textarea>
+              <button type="button" class="boton-icono boton-parar" id="boton-parar" title="Detener (Esc)" aria-label="Detener">
+                <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+              </button>
+              <button type="submit" class="boton-enviar" aria-label="Enviar">
+                <svg viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></svg>
+              </button>
+            </form>
+            <div class="consola-pie">
+              <label class="interruptor"><input type="checkbox" id="chat-usar-agenda" checked /> <span>Usar mi agenda</span></label>
+              <span class="atajo">Ctrl + Espacio hablar · Esc callar</span>
+            </div>
+          </div>
+
+          <aside class="registro panel">
+            <header>
+              <h3>Registro</h3>
+              <button class="enlace" id="chat-limpiar" title="Resume la conversación, la guarda en la memoria y empieza de cero">Archivar</button>
+            </header>
+            <div class="chat-mensajes" id="chat-mensajes" aria-live="polite"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ---------- PIZARRA ---------- -->
+      <section class="vista" id="vista-pizarra">
+        <div class="pizarra-layout">
+          <aside class="panel pizarra-lateral">
+            <div class="mini-cerebro">
+              <canvas data-nucleo aria-hidden="true"></canvas>
+              <span class="estado-chip"><i></i><b data-estado-texto>EN ESPERA</b></span>
+            </div>
+            <header><h3>Pizarras anteriores</h3></header>
+            <ul class="pizarra-historial" id="pizarra-historial"></ul>
+          </aside>
+          <div class="pizarra-principal">
+            <div class="pizarra-marco">
+              <div class="pizarra-tablero" id="pizarra-tablero"></div>
+            </div>
+            <div class="sugerencias">
+              <button data-ejemplo-pizarra="Resuelve la ecuación 2x² - 8x + 6 = 0">2x² − 8x + 6 = 0</button>
+              <button data-ejemplo-pizarra="Un coche acelera de 0 a 100 km/h en 8 segundos. ¿Cuál es su aceleración y qué distancia recorre?">Problema de física</button>
+              <button data-ejemplo-pizarra="Explícame la mitosis y sus fases">La mitosis</button>
+              <button data-ejemplo-pizarra="Haz el análisis sintáctico de: Los alumnos de segundo estudiaron mucho para el examen">Análisis sintáctico</button>
+            </div>
+            <form class="consola" id="pizarra-form">
+              <button type="button" class="boton-mic" id="pizarra-voz" title="Dictar la pregunta" aria-label="Dictar">
+                <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+              </button>
+              <textarea id="pizarra-texto" rows="1" placeholder="Escribe un ejercicio o una duda y Jarvis lo resuelve en la pizarra…"></textarea>
+              <button type="button" class="boton-icono" id="pizarra-parar" title="Detener"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+              <button type="submit" class="boton-enviar" aria-label="Resolver"><svg viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></svg></button>
+            </form>
+            <div class="consola-pie">
+              <label class="interruptor"><input type="checkbox" id="pizarra-seguimiento" /> <span>Es una duda sobre la pizarra actual</span></label>
+              <button class="enlace" id="pizarra-borrar">Borrar pizarra</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- AGENDA ---------- -->
+      <section class="vista" id="vista-agenda">
+        <div class="barra-herramientas">
+          <div class="grupo">
+            <button class="boton-icono" id="semana-anterior" aria-label="Semana anterior"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+            <button class="boton" id="semana-hoy">Hoy</button>
+            <button class="boton-icono" id="semana-siguiente" aria-label="Semana siguiente"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+            <strong class="rango-semana" id="rango-semana"></strong>
+          </div>
+          <div class="grupo">
+            <select id="filtro-tipo" aria-label="Filtrar por tipo">
+              <option value="">Todos los tipos</option>
+            </select>
+            <button class="boton boton-rojo" id="boton-nueva-tarea">+ Nueva tarea</button>
+          </div>
+        </div>
+        <div class="progreso-semana">
+          <div class="progreso-barra"><span id="progreso-relleno"></span></div>
+          <small id="progreso-texto"></small>
+        </div>
+        <div class="semana" id="semana"></div>
+      </section>
+
+      <!-- ---------- ESTUDIO ---------- -->
+      <section class="vista" id="vista-estudio">
+        <div class="estudio">
+          <aside class="biblioteca">
+            <div class="biblioteca-cabecera">
+              <input type="search" id="buscar-apunte" placeholder="Buscar en mis apuntes…" />
+              <div class="grupo">
+                <button class="boton boton-rojo" id="boton-nuevo-apunte">+ Nuevo</button>
+                <label class="boton" title="Importar archivos .txt o .md">
+                  Importar <input type="file" id="importar-apuntes" accept=".txt,.md,.markdown,text/plain" multiple hidden />
+                </label>
+              </div>
+              <select id="filtro-asignatura" aria-label="Filtrar por asignatura"><option value="">Todas las asignaturas</option></select>
+            </div>
+            <ul class="lista-apuntes" id="lista-apuntes"></ul>
+          </aside>
+
+          <div class="apunte-detalle" id="apunte-detalle">
+            <div class="vacio" id="apunte-vacio">
+              <div class="icono-vacio" aria-hidden="true">◎</div>
+              <h3>Tu biblioteca de estudio</h3>
+              <p>Crea un apunte o importa tus archivos de texto. Luego Jarvis puede explicártelo, resumirlo o ponerte a prueba.</p>
+            </div>
+
+            <div class="apunte-contenido" id="apunte-contenido" hidden>
+              <button class="enlace volver-biblioteca" id="volver-biblioteca">← Volver a la biblioteca</button>
+              <div class="apunte-cabecera">
+                <div>
+                  <span class="pastilla" id="apunte-asignatura"></span>
+                  <h2 id="apunte-titulo"></h2>
+                  <small id="apunte-fecha"></small>
+                </div>
+                <div class="grupo">
+                  <button class="boton" id="apunte-editar">Editar</button>
+                  <button class="boton boton-peligro" id="apunte-borrar">Borrar</button>
+                </div>
+              </div>
+
+              <div class="pestanas">
+                <button class="pestana activa" data-pestana="leer">Apunte</button>
+                <button class="pestana" data-pestana="jarvis">Estudiar con Jarvis</button>
+              </div>
+
+              <article class="apunte-texto md" id="apunte-texto"></article>
+
+              <div class="tutor" id="tutor" hidden>
+                <div class="tutor-acciones">
+                  <button class="boton" data-tutor="explicar">Explícamelo fácil</button>
+                  <button class="boton" data-tutor="resumir">Resumen</button>
+                  <button class="boton" data-tutor="esquema">Esquema</button>
+                  <button class="boton" data-tutor="preguntas">Ponme a prueba</button>
+                  <button class="boton" data-tutor="tarjetas">Tarjetas de memoria</button>
+                  <button class="boton boton-rojo" id="tutor-pizarra">Explicar en la pizarra</button>
+                </div>
+                <div class="chat-mensajes tutor-mensajes" id="tutor-mensajes"></div>
+                <form class="chat-entrada" id="tutor-form">
+                  <textarea id="tutor-texto" rows="1" placeholder="Pregunta sobre este apunte o responde a sus preguntas…"></textarea>
+                  <button type="submit" class="boton-enviar" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></svg></button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ---------- MEMORIA ---------- -->
+      <section class="vista" id="vista-memoria">
+        <div class="memoria-layout">
+          <div class="boveda-estado" id="boveda-estado">
+            <div class="boveda-icono" aria-hidden="true">◈</div>
+            <div class="boveda-texto"><strong></strong><p></p></div>
+            <div class="grupo">
+              <button class="boton boton-rojo" id="boveda-conectar">Conectar bóveda de Obsidian</button>
+              <button class="boton" id="boveda-reindexar" title="Volver a leer las notas de la bóveda">Releer notas</button>
+            </div>
+          </div>
+
+          <form class="panel memoria-nuevo" id="memoria-form">
+            <header><h3>Enseñar algo a Jarvis</h3></header>
+            <div class="grupo">
+              <input type="text" id="memoria-nuevo" placeholder="Ej.: Estudio 2º de Bachillerato de Ciencias y quiero hacer Medicina" maxlength="400" />
+              <select id="memoria-nuevo-tipo"><option value="perfil">Sobre mí</option><option value="hecho">Recuerdo</option></select>
+              <button class="boton boton-rojo" type="submit">Recordar</button>
+            </div>
+          </form>
+
+          <div class="panel">
+            <header>
+              <h3>Lo que Jarvis recuerda</h3>
+              <div class="grupo">
+                <input type="search" id="memoria-buscar" placeholder="Buscar en toda la memoria (también en Obsidian)…" />
+                <select id="memoria-filtro"><option value="">Todo</option><option value="perfil">Sobre ti</option><option value="hecho">Recuerdos</option><option value="resumen">Conversaciones</option></select>
+              </div>
+            </header>
+            <ul class="memoria-lista" id="memoria-lista"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- AJUSTES ---------- -->
+      <section class="vista" id="vista-ajustes">
+        <div class="ajustes-layout">
+          <article class="panel panel-ancho">
+            <header><h3>Cerebros de IA</h3></header>
+            <p class="ayuda">Activa una o varias IAs gratuitas: Jarvis usa la primera y, si se queda sin cupo o falla, salta sola a la siguiente y al final a Ollama (tu ordenador). Así la conversación no se corta nunca. Las claves se guardan solo en este ordenador.</p>
+            <div class="modo-cerebro">
+              <label><input type="radio" name="cerebro" value="auto" /> <span><b>Automático</b> IAs gratis en la nube → Ollama si fallan</span></label>
+              <label><input type="radio" name="cerebro" value="local" /> <span><b>Solo local</b> Ollama, 100 % privado y sin internet</span></label>
+            </div>
+            <div class="cadena"><small>Orden de uso ahora mismo</small><ol id="cadena-cerebros"></ol></div>
+
+            <article class="proveedor proveedor-local">
+              <header><strong>Ollama (en tu ordenador)</strong><span class="proveedor-estado" id="ajuste-ayuda-modelo"></span></header>
+              <div class="campos-fila">
+                <label class="campo">Modelo
+                  <div class="grupo"><select id="ajuste-modelo"></select><button class="boton boton-peq" id="ajuste-recargar">Recargar</button></div>
+                </label>
+                <label class="campo">Dirección <input type="text" id="ajuste-url" placeholder="http://localhost:11434" /></label>
+              </div>
+            </article>
+            <div class="lista-proveedores" id="lista-proveedores"></div>
+          </article>
+
+          <article class="panel">
+            <header><h3>Voz</h3></header>
+            <label class="interruptor"><input type="checkbox" id="ajuste-voz" /> <span>Jarvis responde hablando</span></label>
+            <label class="interruptor"><input type="checkbox" id="ajuste-voz-continua" /> <span>Conversación continua (vuelve a escuchar tras hablar)</span></label>
+            <label class="campo">Voz de Jarvis
+              <select id="ajuste-voz-nombre"></select>
+            </label>
+            <div class="campos-fila">
+              <label class="campo">Velocidad <span class="valor" id="valor-velocidad"></span>
+                <input type="range" id="ajuste-velocidad" min="0.8" max="1.8" step="0.05" />
+              </label>
+              <label class="campo">Tono <span class="valor" id="valor-tono"></span>
+                <input type="range" id="ajuste-tono" min="0.5" max="1.5" step="0.05" />
+              </label>
+            </div>
+            <label class="campo">Cómo te escucha
+              <select id="ajuste-motor-voz">
+                <option value="auto">Automático (Whisper si hay clave de Groq)</option>
+                <option value="whisper">Whisper de Groq (el más preciso)</option>
+                <option value="navegador">Dictado del navegador (texto en directo)</option>
+              </select>
+            </label>
+            <p class="ayuda" id="ayuda-motor-voz"></p>
+            <div class="grupo">
+              <button class="boton" id="ajuste-probar-voz">Probar voz</button>
+              <button class="boton" id="ajuste-probar-mic">Probar micrófono</button>
+            </div>
+            <p class="ayuda" id="resultado-mic"></p>
+          </article>
+
+          <article class="panel panel-eleven">
+            <header><h3>Voz premium · ElevenLabs</h3><span class="proveedor-estado" id="eleven-estado"></span></header>
+            <label class="interruptor"><input type="checkbox" id="eleven-activo" /> <span>Usar la voz de ElevenLabs (si falla, usa la de Windows)</span></label>
+            <p class="ayuda">En elevenlabs.io: tu perfil (abajo a la izquierda) → <b>API Keys</b> → <b>Create API Key</b>, con permiso de <b>Text to Speech</b> y <b>Voices: read</b>. El plan gratis da unos 10 minutos de voz al mes. <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener">Abrir mis claves →</a></p>
+            <label class="campo">Clave (API key)
+              <input type="password" id="eleven-clave" placeholder="sk_..." autocomplete="off" />
+            </label>
+            <label class="campo">Voz
+              <div class="grupo">
+                <select id="eleven-voz">
+                  <option value="onwK4e9ZLuTAKqWW03F9">Daniel · británica, grave (la más «Jarvis»)</option>
+                  <option value="JBFqnCBsd6RMkjVDRZzb">George · británica, cálida</option>
+                  <option value="nPczCjzI2devNBz1zQrb">Brian · americana, profunda</option>
+                  <option value="pNInz6obpgDQGcFmaJgB">Adam · americana, grave</option>
+                </select>
+                <button class="boton boton-peq" id="eleven-cargar">Cargar mis voces</button>
+              </div>
+            </label>
+            <label class="campo">Calidad
+              <select id="eleven-modelo">
+                <option value="eleven_flash_v2_5">Rápida (Flash v2.5) · responde antes y gasta la mitad</option>
+                <option value="eleven_multilingual_v2">Máxima calidad (Multilingual v2)</option>
+              </select>
+            </label>
+            <button class="boton boton-rojo" id="eleven-probar">Probar voz de ElevenLabs</button>
+          </article>
+
+          <article class="panel">
+            <header><h3>Tú</h3></header>
+            <label class="campo">¿Cómo te llamo?
+              <input type="text" id="ajuste-nombre" placeholder="Tu nombre" />
+            </label>
+            <label class="campo">Tu ciudad (para el tiempo)
+              <input type="text" id="ajuste-ciudad" placeholder="Ej.: Sevilla" />
+            </label>
+            <label class="campo">Cómo quieres que sea Jarvis (opcional)
+              <textarea id="ajuste-personalidad" rows="3" placeholder="Ej.: Llámame jefe, sé directo y explícame con ejemplos de fútbol."></textarea>
+            </label>
+            <label class="interruptor"><input type="checkbox" id="ajuste-animacion" checked /> <span>Animaciones del HUD</span></label>
+          </article>
+
+          <article class="panel panel-ancho">
+            <header><h3>Banco de pruebas</h3><span class="proveedor-estado" id="pruebas-estado"></span></header>
+            <p class="ayuda">Jarvis responde a 37 preguntas de todo tipo con un usuario de prueba inventado (tus datos no se tocan) y se comprueba solo si hace caso, respeta el formato, usa bien la agenda y apunta las tareas con la fecha correcta. Úsalo para comparar cerebros: tarda unos minutos.</p>
+            <button class="boton boton-rojo" id="pruebas-ejecutar">Ejecutar banco de pruebas</button>
+            <div id="pruebas-resultados"></div>
+          </article>
+
+          <article class="panel">
+            <header><h3>Tus datos</h3></header>
+            <p class="ayuda">Todo se guarda en este ordenador y, si conectas Obsidian, también como notas en tu bóveda.</p>
+            <div class="grupo">
+              <button class="boton" id="datos-exportar">Descargar copia</button>
+              <label class="boton">Restaurar copia <input type="file" id="datos-importar" accept=".json" hidden /></label>
+              <button class="boton boton-peligro" id="datos-borrar">Borrar todo</button>
+            </div>
+            <p class="ayuda" id="datos-resumen"></p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= MODALES ================= -->
+  <dialog class="modal" id="modal-tarea">
+    <form method="dialog" id="form-tarea">
+      <h3 id="modal-tarea-titulo">Nueva tarea</h3>
+      <label class="campo">Qué tengo que hacer
+        <input type="text" id="tarea-titulo" required maxlength="140" placeholder="Ej.: Examen de Historia tema 4" />
+      </label>
+      <div class="campos-fila">
+        <label class="campo">Día <input type="date" id="tarea-fecha" required /></label>
+        <label class="campo">Hora <input type="time" id="tarea-hora" /></label>
+      </div>
+      <div class="campos-fila">
+        <label class="campo">Tipo <select id="tarea-tipo"></select></label>
+        <label class="campo">Asignatura / área <input type="text" id="tarea-asignatura" list="lista-asignaturas" placeholder="Opcional" /></label>
+      </div>
+      <label class="campo">Detalles <textarea id="tarea-detalle" rows="3" placeholder="Opcional"></textarea></label>
+      <label class="campo">Repetir
+        <select id="tarea-repetir">
+          <option value="0">No repetir</option>
+          <option value="1">Cada semana (4 semanas)</option>
+          <option value="2">Cada semana (12 semanas)</option>
+        </select>
+      </label>
+      <div class="modal-botones">
+        <button type="button" class="boton boton-peligro" id="tarea-borrar" hidden>Borrar</button>
+        <span class="espaciador"></span>
+        <button type="button" class="boton" value="cancelar" data-cerrar>Cancelar</button>
+        <button type="submit" class="boton boton-rojo" value="guardar">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal-grande" id="modal-apunte">
+    <form method="dialog" id="form-apunte">
+      <h3 id="modal-apunte-titulo">Nuevo apunte</h3>
+      <div class="campos-fila">
+        <label class="campo">Título <input type="text" id="apunte-in-titulo" required maxlength="160" /></label>
+        <label class="campo">Asignatura <input type="text" id="apunte-in-asignatura" list="lista-asignaturas" placeholder="Ej.: Biología" /></label>
+      </div>
+      <label class="campo">Contenido <small>(puedes usar # títulos, **negrita**, - listas)</small>
+        <textarea id="apunte-in-contenido" rows="16" placeholder="Pega o escribe aquí tus apuntes…"></textarea>
+      </label>
+      <div class="modal-botones">
+        <span class="espaciador"></span>
+        <button type="button" class="boton" data-cerrar>Cancelar</button>
+        <button type="submit" class="boton boton-rojo">Guardar apunte</button>
+      </div>
+    </form>
+  </dialog>
+
+  <datalist id="lista-asignaturas"></datalist>
+  <div class="aviso" id="aviso" role="status"></div>
+
+  <script src="js/almacen.js"></script>
+  <script src="js/markdown.js"></script>
+  <script src="js/ia.js"></script>
+  <script src="js/memoria.js"></script>
+  <script src="js/nucleo.js"></script>
+  <script src="js/voz.js"></script>
+  <script src="js/herramientas.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/pizarra.js"></script>
+  <script src="js/agenda.js"></script>
+  <script src="js/estudio.js"></script>
+  <script src="js/ajustes.js"></script>
+  <script src="js/pruebas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

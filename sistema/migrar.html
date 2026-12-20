@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>J.A.R.V.I.S.</title>
+<style>body{margin:0;height:100vh;display:grid;place-items:center;background:#030303;color:#ff6b78;font:14px Consolas,monospace;letter-spacing:.2em}</style>
+</head><body>ACTUALIZANDO JARVIS…
+<script>
+/* Lleva tus datos de la versión anterior (abierta como archivo) a la nueva (localhost) */
+(function () {
+  var destino = "http://localhost:8735/index.html";
+  var datos = null;
+  try { datos = localStorage.getItem("jarvis.datos.v1"); } catch (e) {}
+  if (!datos) { location.replace(destino); return; }
+  fetch("http://127.0.0.1:8735/__migrar", { method: "POST", headers: { "Content-Type": "text/plain" }, body: datos })
+    .catch(function () {})
+    .then(function () { location.replace(destino); });
+})();
+</script></body></html>
