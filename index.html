@@ -389,6 +389,9 @@
             <label class="campo">¿Cómo te llamo?
               <input type="text" id="ajuste-nombre" placeholder="Tu nombre" />
             </label>
+            <div class="campo">Color de Jarvis
+              <div class="selector-tema" id="selector-tema"></div>
+            </div>
             <label class="campo">Tu ciudad (para el tiempo)
               <input type="text" id="ajuste-ciudad" placeholder="Ej.: Sevilla" />
             </label>
@@ -400,7 +403,7 @@
 
           <article class="panel panel-ancho">
             <header><h3>Banco de pruebas</h3><span class="proveedor-estado" id="pruebas-estado"></span></header>
-            <p class="ayuda">Jarvis responde a 37 preguntas de todo tipo con un usuario de prueba inventado (tus datos no se tocan) y se comprueba solo si hace caso, respeta el formato, usa bien la agenda y apunta las tareas con la fecha correcta. Úsalo para comparar cerebros: tarda unos minutos.</p>
+            <p class="ayuda">Jarvis responde a 40 preguntas de todo tipo con un usuario de prueba inventado (tus datos no se tocan) y se comprueba solo si hace caso, respeta el formato, usa bien la agenda y apunta las tareas con la fecha correcta. Úsalo para comparar cerebros: tarda unos minutos.</p>
             <button class="boton boton-rojo" id="pruebas-ejecutar">Ejecutar banco de pruebas</button>
             <div id="pruebas-resultados"></div>
           </article>
@@ -478,6 +481,7 @@
   <script src="js/ia.js"></script>
   <script src="js/memoria.js"></script>
   <script src="js/nucleo.js"></script>
+  <script src="js/tema.js"></script>
   <script src="js/voz.js"></script>
   <script src="js/herramientas.js"></script>
   <script src="js/chat.js"></script>

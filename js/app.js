@@ -166,6 +166,7 @@ window.J = window.J || {};
     if (!J.datos.ajustes.animacion) document.body.classList.add("sin-animacion");
     arranque();
     J.nucleo.iniciar();
+    J.tema.iniciar();
     J.chat.iniciar();
     J.pizarra.iniciar();
     J.agenda.iniciar();

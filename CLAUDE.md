@@ -17,4 +17,4 @@ App de escritorio (HTML/CSS/JS sin dependencias) que el usuario abre en Windows 
 - No hay PowerShell en el contenedor: revisa a mano la sintaxis de los `.ps1` (llaves/paréntesis equilibrados).
 - Ejecuta el banco de pruebas (`js/pruebas.js`, Ajustes → Banco de pruebas) tras tocar instrucciones de la IA.
 - Archivos principales: `js/chat.js` (instrucciones e intención), `js/ia.js` (proveedores), `js/memoria.js` (Obsidian),
-  `js/voz.js`, `js/nucleo.js` (cerebro 3D), `js/herramientas.js` (APIs gratis), `js/pizarra.js`.
+  `js/voz.js`, `js/nucleo.js` (núcleo de partículas «simbionte»), `js/tema.js` (colores), `js/herramientas.js` (APIs gratis), `js/pizarra.js`.

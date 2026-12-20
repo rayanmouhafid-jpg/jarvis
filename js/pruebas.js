@@ -76,6 +76,14 @@ J.pruebas = (function () {
       { cat: "Hace caso", q: "Inventa un horario de clases de ejemplo para un instituto ficticio.",
         c: function (r) { var t = texto(r); return ok(!/anatom|bioqu[ií]m|histolog|medicina/i.test(t), "Usa tus asignaturas en un ejemplo inventado") || ok(!tareas(r).length, "Mete el ejemplo en tu agenda"); } },
 
+      // --- Conversación natural ---
+      { cat: "Natural", q: "¿Qué tal estás?",
+        c: function (r) { var t = texto(r); return ok(!/va todo bien|alg[uú]n problema|ocurre algo|pasa algo|en qu[eé] puedo ayudarte/i.test(t), "Responde de forma robótica o pregunta si pasa algo") || ok(/bien|genial|estupend|fenomenal|de maravilla|perfect/i.test(t), "No contesta cómo está") || ok(t.length < 260, "Demasiado largo para un «qué tal»") || ok(!/examen|anatom|bioqu[ií]m|agenda/i.test(t), "Te suelta la agenda sin venir a cuento"); } },
+      { cat: "Natural", q: "Hola Jarvis",
+        c: function (r) { var t = texto(r); return ok(/hola|buenas|hey|qu[eé] tal/i.test(t), "No saluda") || ok(t.length < 260, "Demasiado largo para un saludo") || ok(!/va todo bien|alg[uú]n problema|ocurre algo|pasa algo/i.test(t), "Pregunta si pasa algo") || ok(!/examen|anatom|bioqu[ií]m/i.test(t), "Te suelta la agenda sin venir a cuento"); } },
+      { cat: "Natural", q: "Gracias por la ayuda",
+        c: function (r) { var t = texto(r); return ok(/nada|placer|gusto|cuando quieras|para eso estoy|encantad/i.test(t), "No responde de forma natural al agradecimiento") || ok(t.length < 200, "Demasiado largo"); } },
+
       // --- Formato ---
       { cat: "Formato", q: "¿Cuánto es 7 por 8? Responde solo con el número.",
         c: function (r) { var t = texto(r).replace(/[*_.\s]/g, ""); return ok(t === "56", "Debía responder solo «56» y dijo: «" + texto(r).slice(0, 60) + "»"); } },

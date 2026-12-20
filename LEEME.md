@@ -66,6 +66,11 @@ Las conversaciones largas se resumen solas y pasan a la memoria: la conversació
 
 > Windows pide confirmar el acceso a la carpeta cada vez que abres Jarvis: pulsa **«⚠ Reconectar Obsidian»** arriba.
 
+## Colores y núcleo
+El núcleo es una masa viva de miles de micropartículas (estilo simbionte): respira en espera, se pone
+**verde** cuando te escucha, gira cuando piensa y saca tentáculos al hablar. Cambia el color en
+**Ajustes → Tú → Color de Jarvis**: Rojo Stark, Azul reactor, Celeste, Holograma, Nebulosa, Oro Mark o Sakura.
+
 ## Voz
 - **Escucharte:** Jarvis se abre en `http://localhost:8735` (un mini-servidor solo de tu PC) para que el
   navegador permita el micrófono y recuerde el permiso. Con una clave gratis de **Groq** usa **Whisper**
